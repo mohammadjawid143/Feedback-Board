@@ -1,0 +1,186 @@
+{% extends "base.html" %}
+
+{% block title %}داشبورد مدیریت{% endblock %}
+
+{% block content %}
+
+<div class="admin-page">
+
+    <div class="admin-header">
+        <div>
+            <h1>داشبورد مدیریت فیدبک‌ها</h1>
+            <p>در این بخش می‌توانید فیدبک‌های ثبت‌شده را مشاهده، حذف یا وضعیت آن‌ها را تغییر دهید.</p>
+        </div>
+    </div>
+
+    {% if request.query_params.get("updated") %}
+        <div class="admin-success-message">
+            تغییرات وضعیت‌ها با موفقیت ذخیره شد.
+        </div>
+    {% endif %}
+
+    {% if request.query_params.get("deleted") %}
+        <div class="admin-delete-message">
+            فیدبک‌های انتخاب‌شده با موفقیت حذف شدند.
+        </div>
+    {% endif %}
+
+    {% if request.query_params.get("deleted_all") %}
+        <div class="admin-delete-message">
+            تمام فیدبک‌ها با موفقیت حذف شدند.
+        </div>
+    {% endif %}
+
+    <div class="admin-stats">
+        <div class="stat-card">
+            <span>تعداد کل فیدبک‌ها</span>
+            <strong>{{ feedbacks|length }}</strong>
+        </div>
+
+        <div class="stat-card">
+            <span>مدیریت وضعیت</span>
+            <strong>فعال</strong>
+        </div>
+
+        <div class="stat-card">
+            <span>سیستم امتیازدهی</span>
+            <strong>۰ تا ۵</strong>
+        </div>
+    </div>
+
+    <div class="admin-card">
+
+        {% if feedbacks %}
+
+            <form action="/admin/feedbacks/update-statuses" method="post" id="feedbacksForm">
+
+                <div class="table-wrapper">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>انتخاب</th>
+                                <th>شناسه</th>
+                                <th>عنوان</th>
+                                <th>پیام</th>
+                                <th>امتیاز</th>
+                                <th>وضعیت فعلی</th>
+                                <th>تاریخ ثبت</th>
+                                <th>تغییر وضعیت</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for feedback in feedbacks %}
+                            <tr>
+                                <td>
+                                    <input
+                                        type="checkbox"
+                                        name="feedback_ids"
+                                        value="{{ feedback.id }}"
+                                        class="feedback-checkbox"
+                                    >
+                                </td>
+
+                                <td class="id-cell">#{{ feedback.id }}</td>
+
+                                <td class="title-cell">
+                                    {{ feedback.title }}
+                                </td>
+
+                                <td class="message-cell">
+                                    {{ feedback.message }}
+                                </td>
+
+                                <td>
+                                    <div class="rating-badge">
+                                        {{ feedback.rating }} / 5
+                                    </div>
+                                </td>
+
+                                <td>
+                                    {% if feedback.status == "ثبت شده" %}
+                                        <span class="status-badge status-new">{{ feedback.status }}</span>
+                                    {% elif feedback.status == "در حال بررسی" %}
+                                        <span class="status-badge status-review">{{ feedback.status }}</span>
+                                    {% else %}
+                                        <span class="status-badge status-done">{{ feedback.status }}</span>
+                                    {% endif %}
+                                </td>
+
+                                <td class="date-cell">
+                                    {{ feedback.created_at.strftime("%Y-%m-%d %H:%M") }}
+                                </td>
+
+                                <td>
+                                    <input type="hidden" name="status_feedback_ids" value="{{ feedback.id }}">
+
+                                    <select name="status_values" class="admin-status-select">
+                                        {% for status in statuses %}
+                                            <option value="{{ status }}" {% if status == feedback.status %}selected{% endif %}>
+                                                {{ status }}
+                                            </option>
+                                        {% endfor %}
+                                    </select>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="admin-save-bottom">
+                    <button
+                        type="submit"
+                        formaction="/admin/feedbacks/delete-selected"
+                        id="deleteSelectedBtn"
+                        class="delete-selected-btn hidden-delete-btn"
+                        onclick="return confirm('آیا مطمئن هستید که می‌خواهید فیدبک‌های انتخاب‌شده حذف شوند؟')"
+                    >
+                        حذف انتخاب‌شده‌ها
+                    </button>
+
+                    <button
+                        type="submit"
+                        formaction="/admin/feedbacks/update-statuses"
+                    >
+                        ذخیره همه تغییرات
+                    </button>
+                </div>
+
+            </form>
+
+        {% else %}
+
+            <div class="empty-state">
+                <div class="empty-icon">📭</div>
+                <h3>هنوز هیچ فیدبکی ثبت نشده است</h3>
+                <p>بعد از ثبت فیدبک توسط کاربر، اطلاعات در این بخش نمایش داده می‌شود.</p>
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+<script>
+    const checkboxes = document.querySelectorAll(".feedback-checkbox");
+    const deleteButton = document.getElementById("deleteSelectedBtn");
+
+    function toggleDeleteButton() {
+        const selected = Array.from(checkboxes).some(checkbox => checkbox.checked);
+
+        if (selected) {
+            deleteButton.style.display = "inline-flex";
+        } else {
+            deleteButton.style.display = "none";
+        }
+    }
+
+    checkboxes.forEach(checkbox => {
+        checkbox.addEventListener("change", toggleDeleteButton);
+    });
+
+    toggleDeleteButton();
+</script>
+
+{% endblock %}

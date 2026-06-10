@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}ثبت فیدبک{% endblock %}
+
+{% block content %}
+
+<div class="page-wrapper">
+
+    <div class="feedback-box">
+
+        <h1 class="main-title">
+                تجربه خود را در این سامانه
+    چگونه ارزیابی می‌کنید؟
+        </h1>
+
+        {% if request.query_params.get("success") %}
+            <div class="success-message">
+                فیدبک شما با موفقیت ثبت شد.
+            </div>
+        {% endif %}
+
+        <form action="/feedbacks" method="post">
+
+            <div class="stars-box">
+                <input type="radio" name="rating" id="star5" value="5" required>
+                <label for="star5">★</label>
+
+                <input type="radio" name="rating" id="star4" value="4">
+                <label for="star4">★</label>
+
+                <input type="radio" name="rating" id="star3" value="3">
+                <label for="star3">★</label>
+
+                <input type="radio" name="rating" id="star2" value="2">
+                <label for="star2">★</label>
+
+                <input type="radio" name="rating" id="star1" value="1">
+                <label for="star1">★</label>
+
+                <input type="radio" name="rating" id="star0" value="0">
+                <label for="star0">★</label>
+            </div>
+
+            <div class="form-section">
+                <label>عنوان </label>
+                <input
+                    type="text"
+                    name="title"
+                    required
+                    placeholder="مثلاً مشکل در ورود به سیستم"
+                >
+            </div>
+
+            <div class="form-section">
+                <label>پیام</label>
+                <textarea
+                    name="message"
+                    required
+                    placeholder="متن فیدبک خود را اینجا بنویسید..."
+                ></textarea>
+            </div>
+
+            <p class="small-text">
+                اگر به کمک نیاز دارید، لطفاً از طریق بخش پشتیبانی با ما در تماس شوید.
+            </p>
+
+            <div class="button-row">
+                <button type="submit">
+                    ارسال
+                    <span>➤</span>
+                </button>
+            </div>
+
+        </form>
+
+        <div class="powered-text">
+            ساخته شده توسط <span>Mohammad Jawid Tabish</span>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
