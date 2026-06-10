@@ -25,7 +25,7 @@ def home(request: Request):
 def create_feedback(
     title: str = Form(...),
     message: str = Form(...),
-    rating: int = Form(...),
+    rating: int = Form(0),
     db: Session = Depends(get_db)
 ):
     feedback = Feedback(
