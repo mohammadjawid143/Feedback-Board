@@ -1,3 +1,6 @@
+## برای دیدن پروژه روی این لینک کلیک نمایید
+** https://feedback-board-sx5r.onrender.com/
+
 # سامانه مدیریت فیدبک‌ها | Feedback Board
 
 یک سیستم ساده و کاربردی برای ثبت، مشاهده، مدیریت و پیگیری فیدبک‌های کاربران.
@@ -131,7 +134,7 @@ feedback_board/
 ابتدا پروژه را از GitHub کلون کنید:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/feedback_board.git
+git clone https://github.com/mohammadjawid143/Feedback-Board.git
 ```
 
 وارد فولدر پروژه شوید:
